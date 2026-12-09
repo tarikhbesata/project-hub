@@ -51,20 +51,21 @@ Stills:
 كل صورة = وصف اللحظة (من السكريبت) + اللاحقة الثابتة دي بالحرف:
 
 ```
-Painterly warm historical illustration with rich color and fine detail, cinematic composition. Every person in the scene, including background figures, has a blank featureless face, completely smooth, with no eyes, no nose and no mouth. Every head is covered by hair, a hood, a turban, a cap, a hat or a cloth wrap with visible texture; no bare bald heads anywhere. Main characters have a warm soft-beige middle skin tone, halfway between pale ivory and sun-warmed tan. No text, no letters, no numbers, no calligraphy and no watermarks anywhere in the image. Bright, warm, high-key lighting that stays clearly readable on a dim phone screen; never a dark or near-black scene.
+Painterly warm historical illustration with rich color and fine detail, cinematic composition. Every person in the scene, including background figures, has a fully rendered, clearly visible face with real facial features: open eyes with visible dark irises and pupils, a defined nose, a natural mouth, and an expression that fits the moment. Faces are drawn in detail, never blank, smooth, blurred or hidden. Every head is covered by hair, a hood, a turban, a cap, a hat or a cloth wrap with visible texture; no bare bald heads anywhere. Main characters have a warm soft-beige middle skin tone, halfway between pale ivory and sun-warmed tan. No text, no letters, no numbers, no calligraphy and no watermarks anywhere in the image. Bright, warm, high-key lighting that stays clearly readable on a dim phone screen; never a dark or near-black scene.
 ```
 
 ### إعدادات التوليد
-- المقاس 2K، و 9:16 للشورتس و 16:9 للفيديو الطويل.
+- المقاس 2K، و 9:16 للشورتس و 16:9 للفيديو الطويل. لو 2K عدّى الوقت المسموح، يتولّد 1K بنفس المقاس وبعدين يتكبّر لـ 1080×1920.
 - ٥ صور للشورت، ٨ للفيديو الطويل.
 
 ### تعديلات لازم على وصف اللحظة قبل ما يتضاف للاحقة
 - أي مشهد ليلي أو غامق يتحول لغروب أو نهار مشرق. مثال: «burning at night» بقت «burning at dusk under a bright orange fire-lit sky».
 - أي حاجة ممكن تتولّد كنص أو أرقام في الصورة تتشال من الوصف. مثال: «engraved Arabic numerals» بقت «engraved geometric rings and star markings».
-- أي شخص قريب في الكادر (عالم، شخص بيبص) يتضاف له «NO eyes, NO glasses» — العيون بتظهر كتير في النوع ده من البرومبت.
+- أي شخص قريب في الكادر (عالم، شخص بيبص) يتضاف له «face clearly visible, eyes open and looking toward the camera» — الوش لازم يبان بملامحه كاملة.
 
 ### مراجعة كل صورة قبل الاستخدام
-- عيون؟ اترفضت واتعادت.
+- وش فاضي أو أملس من غير ملامح (عيون أو أنف أو بق مش باينين)؟ اترفض واتعاد.
+- عيون مقفولة أو مش باينة أو مش في مكانها؟ اترفض واتعاد.
 - راس أملس؟ اترفضت.
 - لون بشرة غلط للشخصية الرئيسية؟ اترفضت.
 - أي حروف أو علامة مائية في الصورة؟ اترفضت.
