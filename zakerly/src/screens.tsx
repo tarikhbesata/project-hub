@@ -520,7 +520,7 @@ export function ThemeChoice() {
                     { value: 'dark', label: 'داكن' },
                 ]}
                 value={theme}
-                onChange={(value) => { if (saved.ready) setTheme(value); }}
+                onChange={(value) => setTheme(value)}
             />
             <Caption>{saved.message} — الاختيار بيغيّر الشكل طول ما الصفحة مفتوحة، وممكن كمان تبدّل من الزرار فوق جنب اسم الموقع.</Caption>
         </>

@@ -1,5 +1,7 @@
 /* ---- theme tokens ---- */
 body {
+    --ds-page: #ffffff;
+    --zk-font: "KMR Melange Grotesk", "Noto Sans Arabic", "Segoe UI", Tahoma, "Cairo", sans-serif;
     --zk-ink-1: #142b4a;
     --zk-ink-2: #5a6b7f;
     --zk-ink-3: #253a52;
@@ -107,6 +109,7 @@ body.zk-dark .file-card { background: #0e1620; }
 }
 .zk-brand-state { margin-inline-start: 10px; }
 html, body, #root { margin: 0; min-height: 100%; }
+body, .file-card, .zk-app { font-family: var(--zk-font); }
 body { background: var(--ds-page); }
 
 /* ---- nav (kit) ---- */
@@ -147,7 +150,7 @@ body { background: var(--ds-page); }
 .zk-tag {
     padding: 3px 8px;
     border-radius: 999px;
-    background: #eef1f5;
+    background: var(--zk-soft-2);
     color: var(--zk-ink-2);
     font-size: 11px;
     font-weight: 600;
@@ -331,7 +334,7 @@ body { background: var(--ds-page); }
     width: 28px;
     height: 28px;
     border-radius: 8px;
-    border: 1.5px solid #b9c8d8;
+    border: 1.5px solid var(--zk-line-strong);
     background: var(--zk-surface);
     color: var(--zk-ok-ink);
     font-size: 15px;
@@ -378,3 +381,54 @@ body { background: var(--ds-page); }
 .zk-btn-secondary { background: var(--zk-soft-2); color: var(--zk-ink-1); border-color: var(--zk-line); }
 .zk-btn-ghost { background: transparent; color: var(--zk-ok-ink); border-color: var(--zk-tint-line); }
 .zk-btn-disabled { opacity: 0.5; cursor: not-allowed; }
+
+
+/* ---- interactive states ---- */
+.zk-btn:hover:not(.zk-btn-disabled),
+.zk-theme-toggle:hover,
+.zk-option:hover { filter: brightness(0.97); }
+body.zk-dark .zk-btn:hover:not(.zk-btn-disabled),
+body.zk-dark .zk-theme-toggle:hover,
+body.zk-dark .zk-option:hover { filter: brightness(1.15); }
+.zk-btn:focus-visible,
+.zk-theme-toggle:focus-visible,
+.zk-option:focus-visible,
+.zk-flash:focus-visible,
+.zk-check:focus-visible,
+.zk-plan-delete:focus-visible,
+.zk-link-button:focus-visible,
+.zk-card:focus-visible {
+    outline: 2px solid var(--zk-teal);
+    outline-offset: 2px;
+}
+.zk-btn-disabled { opacity: 0.45; }
+.zk-card:hover { border-color: var(--zk-teal); }
+.zk-nav a:hover { color: var(--zk-ink-1); }
+.zk-plan-delete:hover { text-decoration: underline; }
+
+/* ---- form controls in dark mode ---- */
+body.zk-dark input[type="text"],
+body.zk-dark input[type="email"],
+body.zk-dark input[type="password"],
+body.zk-dark textarea {
+    background: var(--zk-soft-2);
+    color: var(--zk-ink-1);
+    border-color: var(--zk-line-strong);
+}
+body.zk-dark input::placeholder,
+body.zk-dark textarea::placeholder { color: var(--zk-ink-2); }
+
+/* ---- kit controls in dark mode ---- */
+body.zk-dark .file-choice-row button,
+body.zk-dark .file-button:not([data-variant="primary"]) {
+    background: var(--zk-soft-2);
+    color: var(--zk-ink-1);
+    border-color: var(--zk-line-strong);
+}
+body.zk-dark .file-choice-row button[aria-pressed="true"] {
+    background: var(--zk-teal);
+    color: var(--zk-on-teal);
+    border-color: var(--zk-teal);
+}
+body.zk-dark .file-caption,
+body.zk-dark .file-closing { color: var(--zk-ink-2); }

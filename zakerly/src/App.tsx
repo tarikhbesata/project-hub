@@ -22,7 +22,7 @@ export function App() {
                 <button
                     type="button"
                     className="zk-theme-toggle"
-                    onClick={() => { if (savedTheme.ready) setTheme(theme === 'dark' ? 'light' : 'dark'); }}
+                    onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                     aria-pressed={theme === 'dark'}
                 >
                     {theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن'}
