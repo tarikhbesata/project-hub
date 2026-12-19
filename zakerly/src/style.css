@@ -440,3 +440,42 @@ body.zk-dark .file-choice-row button[aria-pressed="true"] {
 }
 body.zk-dark .file-caption,
 body.zk-dark .file-closing { color: var(--zk-ink-2); }
+
+/* ---- mobile: compact top area + scrollable nav ---- */
+@media (max-width: 600px) {
+    .zk-brandbar { padding: 2px 0 6px; gap: 8px; }
+    .zk-brand-name { font-size: 18px; }
+    .zk-brand-tag { font-size: 11.5px; }
+    .zk-brand-state { display: none; }
+    .file-nav.zk-nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 18px;
+        padding-bottom: 0;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .file-nav.zk-nav::-webkit-scrollbar { display: none; }
+    .file-nav.zk-nav a { flex: 0 0 auto; white-space: nowrap; min-height: 40px; padding: 8px 0; }
+    .file-nav.zk-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--zk-teal); font-weight: 700; }
+    .zk-strip { margin: 8px 0 2px; padding: 6px 10px; font-size: 12px; line-height: 1.5; }
+    .zk-h2 { margin: 16px 0 4px; font-size: 20px; }
+    .zk-screen-head { margin-bottom: 2px; }
+    .zk-badge { margin: 4px 0 6px; }
+    .zk-question-text { margin-top: 14px; }
+}
+
+/* ---- quiz result summary ---- */
+.zk-result {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 12px 0 6px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--zk-tint-line);
+    background: var(--zk-tint);
+}
+.zk-result-score { font-size: 15px; font-weight: 700; color: var(--zk-ink-1); }
+.zk-result-note { font-size: 12.5px; line-height: 1.7; color: var(--zk-ink-2); }
