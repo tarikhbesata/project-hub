@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import {
     Bullets,
     Callout,
@@ -15,7 +15,7 @@ import {
     TextField,
     useLocalState,
 } from '@instinct/files';
-import { Bar, DemoBadge, ScreenHead, ZkButton } from './ui';
+import { Bar, DemoBadge, ScreenHead, ThemeContext, ZkButton } from './ui';
 import { faq, flashcards, initialPlan, libraryFiles, quizQuestions, services, stages, subjects } from './data';
 
 /* ---------- screens ---------- */
@@ -466,6 +466,8 @@ export function Profile() {
                 value={style}
                 onChange={(value) => { if (savedStyle.ready) setStyle(value); }}
             />
+            <ScreenHead title="الوضع الداكن" />
+            <ThemeChoice />
             <ScreenHead title="التنبيهات" />
             <ChoiceRow
                 label="التنبيهات"
@@ -506,3 +508,79 @@ export function Policies() {
     );
 }
 
+
+export function ThemeChoice() {
+    const { theme, setTheme, saved } = useContext(ThemeContext);
+    return (
+        <>
+            <ChoiceRow
+                label="مظهر الواجهة"
+                options={[
+                    { value: 'light', label: 'فاتح' },
+                    { value: 'dark', label: 'داكن' },
+                ]}
+                value={theme}
+                onChange={(value) => { if (saved.ready) setTheme(value); }}
+            />
+            <Caption>{saved.message} — الاختيار بيغيّر الشكل طول ما الصفحة مفتوحة، وممكن كمان تبدّل من الزرار فوق جنب اسم الموقع.</Caption>
+        </>
+    );
+}
+
+export function Support() {
+    const [type, setType] = useState('مشكلة');
+    const [subject, setSubject] = useState('');
+    const [details, setDetails] = useState('');
+    const [sent, setSent] = useState(false);
+
+    return (
+        <>
+            <ScreenHead title="الدعم والمساعدة" sub="ابعت ملاحظة أو اقتراح أو بلّغ عن مشكلة." />
+            <Callout title="النموذج تجريبي" tone="warning">
+                الإرسال مش متوصل بأي خدمة، ومفيش رسالة بتتبعت ولا بيانات بتتجمع أو بتتحفظ. النموذج ده بيوضح الشكل والحقول
+                والرسالة اللي بتظهر بعد الإرسال، وبس.
+            </Callout>
+            <ChoiceRow
+                label="نوع الرسالة"
+                options={[
+                    { value: 'مشكلة', label: 'مشكلة' },
+                    { value: 'اقتراح', label: 'اقتراح' },
+                    { value: 'استفسار', label: 'استفسار' },
+                ]}
+                value={type}
+                onChange={setType}
+            />
+            <div className="zk-form">
+                <TextField label="الموضوع" value={subject} onChange={setSubject} />
+                <TextField label="التفاصيل" value={details} onChange={setDetails} />
+                <div className="zk-row-actions">
+                    <ZkButton
+                        onClick={() => setSent(true)}
+                        disabled={subject.trim().length === 0 || details.trim().length === 0}
+                    >
+                        ابعت الرسالة
+                    </ZkButton>
+                    <span className="zk-note">مفيش إرسال فعلي</span>
+                </div>
+            </div>
+            {sent ? (
+                <div className="zk-confirm" role="status">
+                    <span className="zk-confirm-title">تم استلام رسالتك (تجريبي)</span>
+                    <span className="zk-confirm-text">
+                        في النسخة الكاملة هتوصل لفريق الدعم ويرجع لك رد على بريدك. هنا مفيش أي إرسال، ومفيش بيانات اتحفظت.
+                    </span>
+                    <button type="button" className="zk-link-button" onClick={() => { setSent(false); setSubject(''); setDetails(''); }}>
+                        اكتب رسالة تانية
+                    </button>
+                </div>
+            ) : null}
+            <Facts
+                items={[
+                    { label: 'قنوات الدعم', value: 'بريد إلكتروني — لسه مش متوصل' },
+                    { label: 'وقت الرد المستهدف', value: 'من يوم إلى يومين عمل (مقترح)' },
+                    { label: 'بيانات بتتجمع', value: 'مفيش — النموذج تجريبي' },
+                ]}
+            />
+        </>
+    );
+}

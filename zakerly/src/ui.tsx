@@ -1,5 +1,17 @@
 import React from 'react';
 
+export type ThemeValue = {
+    theme: string;
+    setTheme: (value: string) => void;
+    saved: { ready: boolean; message?: string };
+};
+
+export const ThemeContext = React.createContext<ThemeValue>({
+    theme: 'light',
+    setTheme: () => {},
+    saved: { ready: false },
+});
+
 /* ---------- shared bits ---------- */
 
 export function DemoBadge({ children = 'نسخة تجريبية' }: { children?: React.ReactNode }) {
