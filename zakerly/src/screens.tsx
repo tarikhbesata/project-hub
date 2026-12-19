@@ -283,8 +283,14 @@ export function Quiz() {
         <>
             <ScreenHead title="اختبار قصير — الحركة والقوى" sub="3 أسئلة اختيار من متعدد. التصحيح بيحصل هنا في المتصفح." />
             <Callout title="الأسئلة جاهزة مسبقًا" tone="note">
-                الاختبار شغال فعلًا: بتختار، وبيتصحح، وبيظهر الشرح. لكن توليد أسئلة جديدة من ملفك مش متوصل في المرحلة دي.
+                الاختبار شغال فعلًا: بتختار إجاباتك، وزرار «صحّح الاختبار» بيشتغل بعد ما تجاوب على التلاتة، وبيظهر النتيجة وشرح كل سؤال. التنقل سؤال بسؤال والتصحيح الفوري بعد كل اختيار مش منفّذين في المرحلة دي، وتوليد أسئلة جديدة من ملفك مش متوصل.
             </Callout>
+            {submitted ? (
+                <div className="zk-result" role="status">
+                    <span className="zk-result-score">نتيجتك {score} من {quizQuestions.length}</span>
+                    <span className="zk-result-note">كل الأسئلة في صفحة واحدة، والتصحيح بيحصل بعد الإجابة على الكل. الشرح تحت كل سؤال.</span>
+                </div>
+            ) : null}
 
             {quizQuestions.map((question, index) => (
                 <div className="zk-question" key={question.q}>
