@@ -305,7 +305,7 @@ export function Quiz() {
                                     key={option}
                                     type="button"
                                     className={`zk-option${chosen ? ' zk-option-chosen' : ''}${right ? ' zk-option-right' : ''}${wrong ? ' zk-option-wrong' : ''}`}
-                                    onClick={() => { if (!submitted) setAnswers({ ...answers, [index]: optionIndex }); }}
+                                    onClick={() => { if (!submitted) setAnswers((prev) => ({ ...prev, [index]: optionIndex })); }}
                                     aria-pressed={chosen}
                                 >
                                     {option}
@@ -359,7 +359,7 @@ export function Flashcards() {
                 <ZkButton variant="secondary" onClick={() => go(index + 1)}>التالي</ZkButton>
                 <ZkButton
                     variant={isKnown ? 'primary' : 'secondary'}
-                    onClick={() => setKnown(isKnown ? known.filter((value) => value !== index) : [...known, index])}
+                    onClick={() => setKnown((prev) => isKnown ? prev.filter((value) => value !== index) : [...prev, index])}
                 >
                     {isKnown ? 'أعرفها' : 'لسه محتاج مراجعة'}
                 </ZkButton>
@@ -399,14 +399,14 @@ export function Plan() {
             <div className="zk-plan-list">
                 {items.map((item) => (
                     <div className={`zk-plan-item${item.done ? ' zk-plan-done' : ''}`} key={item.id}>
-                        <button type="button" className="zk-check" onClick={() => setItems(items.map((entry) => entry.id === item.id ? { ...entry, done: !entry.done } : entry))} aria-pressed={item.done}>
+                        <button type="button" className="zk-check" onClick={() => setItems((prev) => prev.map((entry) => entry.id === item.id ? { ...entry, done: !entry.done } : entry))} aria-pressed={item.done}>
                             {item.done ? '✓' : ''}
                         </button>
                         <span className="zk-plan-body">
                             <span className="zk-plan-task">{item.task}</span>
                             <span className="zk-plan-meta">{item.subject} — {item.minutes} دقيقة</span>
                         </span>
-                        <button type="button" className="zk-plan-delete" onClick={() => setItems(items.filter((entry) => entry.id !== item.id))}>
+                        <button type="button" className="zk-plan-delete" onClick={() => setItems((prev) => prev.filter((entry) => entry.id !== item.id))}>
                             حذف
                         </button>
                     </div>
