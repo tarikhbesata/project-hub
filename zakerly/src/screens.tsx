@@ -44,18 +44,19 @@ export function Home() {
                 <bdi> «نسخة تجريبية» </bdi> ومش متصلة بأي خدمة، وكل بيانات الموقع تجريبية.
             </Callout>
 
-            <ScreenHead title="الخدمات" sub="سبع خدمات مبنية على نفس الحساب والملفات." />
+            <ScreenHead title="الخدمات" sub="سبع خدمات — كلها معاينة للمرحلة الأولى." />
             <div className="zk-grid">
                 {services.map((s) => (
                     <Link className="zk-card" key={s.title} to={s.to}>
                         <span className="zk-card-head">
                             <span className="zk-card-title">{s.title}</span>
-                            <span className={s.state === 'شغال محلي' ? 'zk-tag zk-tag-live' : 'zk-tag'}>{s.state}</span>
+                            <span className={s.state === 'شغال محلي' ? 'zk-tag zk-tag-live' : 'zk-tag'}>معاينة · {s.state}</span>
                         </span>
                         <span className="zk-card-desc">{s.desc}</span>
                     </Link>
                 ))}
             </div>
+            <p className="zk-note">لو بتجرّب النسخة دي، متكتبش كلمات مرور ولا بيانات شخصية ولا ترفع ملفات حقيقية.</p>
 
             <ScreenHead title="لمين؟" sub="البنية متعملة تستقبل كل المراحل، والإطلاق بيبدأ بنطاق صغير ونوسّع حسب الطلب." />
             <div className="zk-chips">
