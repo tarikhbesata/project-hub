@@ -181,7 +181,7 @@ export function Tutor() {
                     { value: 'أكاديمي', label: 'أكاديمي' },
                 ]}
                 value={style}
-                onChange={(value) => { if (savedStyle.ready) setStyle(value); }}
+                onChange={setStyle}
             />
             <Caption>{savedStyle.message}</Caption>
             <div className="zk-form">
@@ -353,7 +353,7 @@ export function Flashcards() {
                 <ZkButton variant="secondary" onClick={() => go(index + 1)}>التالي</ZkButton>
                 <ZkButton
                     variant={isKnown ? 'primary' : 'secondary'}
-                    onClick={() => { if (savedKnown.ready) setKnown(isKnown ? known.filter((value) => value !== index) : [...known, index]); }}
+                    onClick={() => setKnown(isKnown ? known.filter((value) => value !== index) : [...known, index])}
                 >
                     {isKnown ? 'أعرفها' : 'لسه محتاج مراجعة'}
                 </ZkButton>
@@ -372,7 +372,7 @@ export function Plan() {
     const doneMinutes = items.filter((item) => item.done).reduce((total, item) => total + item.minutes, 0);
 
     const add = () => {
-        if (!task.trim() || !savedPlan.ready) return;
+        if (!task.trim()) return;
         setItems([...items, { id: Date.now(), subject, task: task.trim(), minutes: 30, done: false }]);
         setTask('');
     };
@@ -393,14 +393,14 @@ export function Plan() {
             <div className="zk-plan-list">
                 {items.map((item) => (
                     <div className={`zk-plan-item${item.done ? ' zk-plan-done' : ''}`} key={item.id}>
-                        <button type="button" className="zk-check" onClick={() => { if (savedPlan.ready) setItems(items.map((entry) => entry.id === item.id ? { ...entry, done: !entry.done } : entry)); }} aria-pressed={item.done}>
+                        <button type="button" className="zk-check" onClick={() => setItems(items.map((entry) => entry.id === item.id ? { ...entry, done: !entry.done } : entry))} aria-pressed={item.done}>
                             {item.done ? '✓' : ''}
                         </button>
                         <span className="zk-plan-body">
                             <span className="zk-plan-task">{item.task}</span>
                             <span className="zk-plan-meta">{item.subject} — {item.minutes} دقيقة</span>
                         </span>
-                        <button type="button" className="zk-plan-delete" onClick={() => { if (savedPlan.ready) setItems(items.filter((entry) => entry.id !== item.id)); }}>
+                        <button type="button" className="zk-plan-delete" onClick={() => setItems(items.filter((entry) => entry.id !== item.id))}>
                             حذف
                         </button>
                     </div>
@@ -452,7 +452,7 @@ export function Profile() {
                     { value: 'الإنجليزية', label: 'الإنجليزية', unavailable: true },
                 ]}
                 value={language}
-                onChange={(value) => { if (savedLanguage.ready) setLanguage(value); }}
+                onChange={setLanguage}
             />
             <Caption>الواجهة الإنجليزية غير متاحة في الإطلاق الأول.</Caption>
             <ScreenHead title="أسلوب الشرح" />
@@ -464,7 +464,7 @@ export function Profile() {
                     { value: 'أكاديمي', label: 'أكاديمي' },
                 ]}
                 value={style}
-                onChange={(value) => { if (savedStyle.ready) setStyle(value); }}
+                onChange={setStyle}
             />
             <ScreenHead title="الوضع الداكن" />
             <ThemeChoice />
@@ -476,7 +476,7 @@ export function Profile() {
                     { value: 'مقفولة', label: 'مقفولة' },
                 ]}
                 value={notifications}
-                onChange={(value) => { if (savedNotifications.ready) setNotifications(value); }}
+                onChange={setNotifications}
             />
             <Caption>{savedNotifications.message} — التنبيهات الحقيقية (إيميل أو إشعار) مش متوصلة في المرحلة دي.</Caption>
             <Caption>{savedLanguage.message}</Caption>
@@ -565,9 +565,9 @@ export function Support() {
             </div>
             {sent ? (
                 <div className="zk-confirm" role="status">
-                    <span className="zk-confirm-title">تم استلام رسالتك (تجريبي)</span>
+                    <span className="zk-confirm-title">ده عرض شكلي — مفيش إرسال</span>
                     <span className="zk-confirm-text">
-                        في النسخة الكاملة هتوصل لفريق الدعم ويرجع لك رد على بريدك. هنا مفيش أي إرسال، ومفيش بيانات اتحفظت.
+                        الشاشة دي بتوضح شكل رسالة التأكيد بس. مفيش رسالة اتبعتت، ومفيش فريق دعم متوصل، ومفيش بيانات اتحفظت، ومفيش أي وعد برد.
                     </span>
                     <button type="button" className="zk-link-button" onClick={() => { setSent(false); setSubject(''); setDetails(''); }}>
                         اكتب رسالة تانية
@@ -577,7 +577,6 @@ export function Support() {
             <Facts
                 items={[
                     { label: 'قنوات الدعم', value: 'بريد إلكتروني — لسه مش متوصل' },
-                    { label: 'وقت الرد المستهدف', value: 'من يوم إلى يومين عمل (مقترح)' },
                     { label: 'بيانات بتتجمع', value: 'مفيش — النموذج تجريبي' },
                 ]}
             />
