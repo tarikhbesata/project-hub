@@ -1,0 +1,4 @@
+/* Web build: Cairo served from local files in ./fonts, no external font service. */
+body, .file-card, .zk-app { font-family: "Cairo", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+body { margin: 0; background: var(--ds-page); }
+#root { padding: 16px 10px 40px; }

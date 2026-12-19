@@ -1,0 +1,116 @@
+/* Component styles for the standalone build (the Instinct Files library is not available outside the platform). */
+.file-card {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 22px 20px 40px;
+    background: var(--zk-surface);
+    border-radius: 18px;
+}
+.zk-file-head { margin-bottom: 18px; }
+.zk-h1 { font-size: 24px; margin: 0 0 6px; color: var(--zk-ink-1); }
+.zk-file-fact { margin: 0 0 8px; font-size: 13px; color: var(--zk-muted); }
+
+.zk-para { margin: 0 0 12px; font-size: 14.5px; line-height: 1.85; color: var(--zk-ink-3); }
+.zk-caption { margin: 10px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--zk-muted); }
+.zk-closing {
+    margin-top: 26px;
+    padding-top: 14px;
+    border-top: 1px solid var(--zk-line);
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--zk-muted);
+}
+
+.zk-callout {
+    margin: 14px 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--zk-tint-line);
+    background: var(--zk-tint);
+}
+.zk-callout-warning { border-color: var(--zk-warn-ink); background: var(--zk-warn-bg); }
+.zk-callout-title { margin: 0 0 6px; font-size: 13.5px; font-weight: 700; color: var(--zk-ink-1); }
+.zk-callout-warning .zk-callout-title { color: var(--zk-warn-ink); }
+.zk-callout-body { font-size: 13.5px; line-height: 1.8; color: var(--zk-ink-3); }
+.zk-callout-body p { margin: 0 0 8px; }
+.zk-callout-body p:last-child { margin-bottom: 0; }
+
+.zk-key {
+    margin: 14px 0;
+    padding: 10px 12px;
+    border-inline-start: 3px solid var(--zk-teal);
+    border-radius: 8px;
+    background: var(--zk-tint);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--zk-ink-1);
+}
+
+.zk-list { margin: 0 0 14px; padding-inline-start: 1.3em; font-size: 14px; line-height: 1.9; color: var(--zk-ink-3); }
+.zk-list li { margin-bottom: 4px; }
+
+.zk-rows { border-top: 1px solid var(--zk-line); margin: 8px 0 16px; }
+.zk-row { display: flex; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--zk-line); }
+.zk-row-num {
+    flex: 0 0 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--zk-soft-2);
+    color: var(--zk-ink-2);
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.zk-row-body { display: flex; flex-direction: column; gap: 3px; }
+.zk-row-name { font-size: 14px; font-weight: 600; color: var(--zk-ink-1); }
+.zk-row-detail { font-size: 13px; line-height: 1.8; color: var(--zk-ink-2); }
+
+.zk-facts { margin: 10px 0 16px; border-top: 1px solid var(--zk-line); }
+.zk-fact { display: flex; gap: 12px; justify-content: space-between; padding: 9px 2px; border-bottom: 1px solid var(--zk-line); }
+.zk-fact-label { font-size: 13px; color: var(--zk-ink-2); }
+.zk-fact-value { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--zk-ink-1); text-align: end; }
+
+.zk-choice { margin: 12px 0 16px; }
+.zk-choice-label { display: block; font-size: 13px; font-weight: 600; color: var(--zk-ink-2); margin-bottom: 8px; }
+.zk-choice-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.zk-choice-option {
+    min-height: 36px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--zk-line-strong);
+    background: var(--zk-surface);
+    color: var(--zk-ink-2);
+    font-family: inherit;
+    font-size: 13.5px;
+    cursor: pointer;
+}
+.zk-choice-option:hover { border-color: var(--zk-teal); color: var(--zk-ink-1); }
+.zk-choice-option:focus-visible { outline: 2px solid var(--zk-teal); outline-offset: 2px; }
+.zk-choice-chosen { background: var(--zk-teal); border-color: var(--zk-teal); color: var(--zk-on-teal); font-weight: 600; }
+
+.zk-field { margin: 10px 0 14px; }
+.zk-field-label { display: block; font-size: 13px; font-weight: 600; color: var(--zk-ink-2); margin-bottom: 6px; }
+.zk-field-input {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--zk-line-strong);
+    background: var(--zk-surface);
+    color: var(--zk-ink-1);
+    font-family: inherit;
+    font-size: 14px;
+}
+.zk-field-input:focus-visible { outline: 2px solid var(--zk-teal); outline-offset: 1px; }
+
+.file-nav { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 10px 0 16px; }
+.file-nav a {
+    padding: 6px 4px;
+    font-size: 13.5px;
+    color: var(--zk-ink-2);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+.file-nav a:hover { color: var(--zk-ink-1); }
+.file-nav a[aria-current='page'] { color: var(--zk-ink-1); font-weight: 700; border-bottom-color: var(--zk-ink-1); }
