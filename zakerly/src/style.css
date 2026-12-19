@@ -30,6 +30,10 @@ body {
     --zk-wrong-line: #d8443a;
     --zk-done-bg: #f3faf7;
     --zk-danger: #a3372f;
+    --zk-muted: #65717f;
+    --zk-done-ink: #626f7e;
+    --zk-hero-ink: #d6e2ee;
+    --zk-hero-badge-ink: #d9f6f1;
 }
 
 body.zk-dark {
@@ -64,10 +68,14 @@ body.zk-dark {
     --zk-wrong-line: #e0705f;
     --zk-done-bg: #142a25;
     --zk-danger: #f08a7d;
-    background: #0b131c;
+    --zk-muted: #93a4b6;
+    --zk-done-ink: #8fa1b3;
+    --zk-hero-ink: #d6e2ee;
+    --zk-hero-badge-ink: #d9f6f1;
+    background: var(--ds-page);
 }
 
-body.zk-dark .file-card { background: #0e1620; }
+body.zk-dark .file-card { background: var(--zk-surface); }
 
 /* ---- theme toggle + support ---- */
 .zk-theme-toggle {
@@ -183,11 +191,11 @@ body { background: var(--ds-page); }
     padding: 4px 10px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.14);
-    color: #d9f6f1;
+    color: var(--zk-hero-badge-ink);
     font-size: 12px;
 }
 .zk-hero-title { margin: 16px 0 10px; font-size: 30px; line-height: 1.35; font-weight: 700; color: var(--zk-surface); }
-.zk-hero-text { margin: 0; font-size: 15px; line-height: 1.85; color: #d6e2ee; max-width: 34em; }
+.zk-hero-text { margin: 0; font-size: 15px; line-height: 1.85; color: var(--zk-hero-ink); max-width: 34em; }
 .zk-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
 .zk-btn {
@@ -253,7 +261,7 @@ body { background: var(--ds-page); }
 .zk-answer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .zk-answer-q { font-size: 15px; font-weight: 700; color: var(--zk-ink-1); }
 .zk-answer-text { margin: 10px 0 8px; font-size: 14.5px; line-height: 1.9; color: var(--zk-ink-3); }
-.zk-answer-note { margin: 0; font-size: 12.5px; line-height: 1.7; color: #7a8798; }
+.zk-answer-note { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--zk-muted); }
 
 /* ---- files ---- */
 .zk-upload {
@@ -329,7 +337,7 @@ body { background: var(--ds-page); }
     background: var(--zk-surface);
 }
 .zk-plan-done { background: var(--zk-done-bg); border-color: var(--zk-tint-line); }
-.zk-plan-done .zk-plan-task { text-decoration: line-through; color: #6b7a8b; }
+.zk-plan-done .zk-plan-task { text-decoration: line-through; color: var(--zk-done-ink); }
 .zk-check {
     width: 28px;
     height: 28px;
