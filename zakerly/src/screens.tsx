@@ -34,7 +34,7 @@ export function Home() {
                     ويرتّب خطة مذاكرة على وقتك.
                 </p>
                 <div className="zk-hero-actions">
-                    <Link className="zk-btn zk-btn-primary" to="/tutor">جرّب المدرس الذكي</Link>
+                    <Link className="zk-btn zk-btn-primary" to="/tutor">شوف المدرس الذكي — معاينة</Link>
                     <Link className="zk-btn zk-btn-hero" to="/dashboard">شوف لوحة الطالب</Link>
                 </div>
             </div>
@@ -66,7 +66,7 @@ export function Home() {
             <ScreenHead title="بيشتغل إزاي؟" />
             <NumberedList
                 items={[
-                    'ارفع ملفك أو اكتب سؤالك، واختار مادتك.',
+                    'في النسخة الكاملة: ترفع ملفك أو تكتب سؤالك، وتختار مادتك — هنا معاينة للشكل بس.',
                     'اختار أسلوب الشرح اللي يناسبك: مبسط، تفصيلي، أو أكاديمي.',
                     'راجع بالملخص والبطاقات، واختبر نفسك بأسئلة بتصحيح وشرح.',
                     'رتّب خطة مذاكرة على وقتك، وتابع نقاط ضعفك.',
