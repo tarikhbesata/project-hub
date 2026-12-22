@@ -151,7 +151,7 @@ The first version of the pipeline drew its scenes in code (PIL shapes) instead o
 
 ---
 
-### 12. مقاطع Flow (image-to-video)
+## 12. مقاطع Flow (image-to-video)
 
 قواعد اتعلّمناها في ٢١ و٢٢ ديسمبر ٢٠٢٦ وإحنا بنولّد مقاطع الحلقة ٣ على Google Flow:
 
@@ -165,7 +165,7 @@ The first version of the pipeline drew its scenes in code (PIL shapes) instead o
 
 ---
 
-# الكود
+## الكود
 
 ملفات خط الإنتاج زي ما كانت شغالة. المسارات المطلقة جوه الكود هي مسارات جهاز التشغيل.
 
